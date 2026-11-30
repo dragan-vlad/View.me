@@ -14,7 +14,7 @@ A unified, minimalist landing page and personal ecosystem backend. Powered by an
 ---
 
 ## Current System State
-* [x] **Static Server & Frontend:** Host dashboard static files and exercises graph endpoints (`/api/exercises`).
+* [ ] **Static Server & Frontend:** Host dashboard static files and exercises graph endpoints (`/api/exercises`).
 * [x] **Secure Authentication Gate:** Implemented a PIN-based cookie authentication wall (`/login`) to protect the `/app` dashboard ecosystem.
 * [x] **Frontend Architecture:** Modular ES6 JavaScript ecosystem with scoped CSS, local storage state persistence, and dynamic DOM routing.
 * [x] **Dashboard UI Polish:** Consistent dark-themed glassmophism aestetic with BASIC responsive mobile scaling, a collapsible sidebar, and fluid CSS grid boundaries
@@ -23,7 +23,7 @@ A unified, minimalist landing page and personal ecosystem backend. Powered by an
 - [x] **State Management IO:** Master configuration import/export capabilities allowing full ecosystem JSON backups.
 * [x] **Real-Time Mail Watcher Subsystem:** Integrated async IMAP IDLE listener executing background email category checks.
 * [x] **Dynamic Rule Engine:** Exposed `/api/mail-checklist` GET and POST routes to read/modify mail evaluation parameters in real time.
-* [x] **Interactive Rule Control Panel:** Glassmorphism UI modal allowing real-time creation, toggling, and deletion of active email triggers directly synced with `data/mail-checklist.json`.
+* [ ] **Interactive Rule Control Panel:** Glassmorphism UI modal allowing real-time creation, toggling, and deletion of active email triggers directly synced with `data/mail-checklist.json`.
 
 ---
 
@@ -49,6 +49,10 @@ After the compilation it should appear the message that the server is running li
 Open your browser or Ctr+click / Cmd+click on the terminal link to open in your default browser. 
 
 ## To Do:
+
+### Security
+
+- [ ] Implement TOTP in place of the static pin and add it to authenticator
 
 ### Backend Integration
 

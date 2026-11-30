@@ -16,7 +16,7 @@ export function renderSidebar() {
         <a href="#" class="nav-link" data-page="calisthenics" onclick="goTo('calisthenics'); return false;">Calisthenics</a>
         <a href="#" class="nav-link" data-page="languages" onclick="goTo('languages'); return false;">Languages</a>
         <a href="#" class="nav-link" data-page="coding" onclick="goTo('coding'); return false;">Coding</a>
-        <a href="#" class="nav-link" data-page="cybersecurity" onclick="goTo('cybersecurity'); return false;">Cybersecurity</a>
+        <a href="#" class="nav-link" data-page="cyber" onclick="goTo('cyber'); return false;">Cybersecurity</a>
         <a href="#" class="nav-link" data-page="habits" onclick="goTo('habits'); return false;">Habits</a>
 
         <div class="nav-header">Finance</div>
