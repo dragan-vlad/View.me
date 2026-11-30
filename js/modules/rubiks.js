@@ -45,7 +45,7 @@ function generateCubeSVG(id) {
     const fill = isYellow ? '#ffd56e' : 'transparent';
     const stroke = isYellow ? '#ffd56e' : 'var(--secondary)';
 
-    rects += `<rect x="${x}" y="${y}" width="14" height="14" rx="2" fill="${fill}" srtoke="${stroke}" stroke-width="1.5" opacity="${isYellow ? '0.8' : '0.3'}"/>`;
+    rects += `<rect x="${x}" y="${y}" width="14" height="14" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1.5" opacity="${isYellow ? '0.8' : '0.3'}"/>`;
   }
   return `<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
 }
@@ -135,7 +135,7 @@ export function switchRubiksTab(tab) {
 }
 
 export function saveRubiksAlg(id, alg) {
-  if (!id || !alg) {
+  if (!id) {
     return;
   }
   clearTimeout(saveTimeout);
@@ -167,7 +167,7 @@ export function exportRubiks() {
     return;
   }
   const dataStr = JSON.stringify(rubiksData, null, 2);
-  const blob = new Blob([dataStr], { type: 'application.json' });
+  const blob = new Blob([dataStr], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

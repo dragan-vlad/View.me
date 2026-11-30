@@ -9,7 +9,7 @@ export let D = {
   cyber: [],
   habits: [],
   streak: 0,
-  statsOpne: false,
+  statsOpen: false,
   lc: ''
 };
 

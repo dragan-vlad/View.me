@@ -10,20 +10,20 @@ export function renderSidebar() {
     </div>
     <nav class="sidebar-nav">
       <div class="nav-sections">
-        <a href="#" class="nav-link active" onclick="goTo('dashboard')">Dashboard</a>
+        <a href="#" class="nav-link active" data-page="dashboard" onclick="goTo('dashboard'); return false;">Dashboard</a>
 
         <div class="nav-headers">Training</div>
-        <a href="#" class="nav-link" onclick="goTo('calisthenics')">Calisthenics</a>
-        <a href="#" class="nav-link" onclick="goTo('languages')">Languages</a>
-        <a href="#" class="nav-link" onclick="goTo('coding')">Coding</a>
-        <a href="#" class="nav-link" onclick="goTo('cybersecurity')">Cybersecurity</a>
-        <a href="#" class="nav-link" onclick="goTo('habits')">Habits</a>
+        <a href="#" class="nav-link" data-page="calisthenics" onclick="goTo('calisthenics'); return false;">Calisthenics</a>
+        <a href="#" class="nav-link" data-page="languages" onclick="goTo('languages'); return false;">Languages</a>
+        <a href="#" class="nav-link" data-page="coding" onclick="goTo('coding'); return false;">Coding</a>
+        <a href="#" class="nav-link" data-page="cybersecurity" onclick="goTo('cybersecurity'); return false;">Cybersecurity</a>
+        <a href="#" class="nav-link" data-page="habits" onclick="goTo('habits'); return false;">Habits</a>
 
         <div class="nav-header">Finance</div>
-        <a href="#" class="nav-link" onclick="goTo('wallet')">Wallet</a>
+        <a href="#" class="nav-link" data-page="wallet" onclick="goTo('wallet'); return false;">Wallet</a>
 
         <div class="nav-header">Rubik's</div>
-        <a href="#" class="nav-link" onclick="goTo('rubiks')">Rubik's Cube</a>
+        <a href="#" class="nav-link" data-page="rubiks" onclick="goTo('rubiks'); return false;">Rubik's Cube</a>
       </div>
     </nav>
     <div class="sidebar-footer">
@@ -49,6 +49,7 @@ export function goTo(page) {
     case 'wallet': window.renderWallet?.();
       break;
   }
+  closeSidebar();
 }
 
 export function toggleSidebar() {
@@ -57,4 +58,5 @@ export function toggleSidebar() {
 
 export function closeSidebar() {
   document.getElementById('sidebar')?.classList.remove('open');
+  document.getElementById('mobile-overlay')?.classList.remove('active');
 }

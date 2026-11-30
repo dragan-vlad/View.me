@@ -1,5 +1,7 @@
 # --- Rust & Cargo ---
-/server/target/
+server/target/
+server/data/*.json
+!server/data/seed/
 **/*.rs.bk
 Cargo.lock
 
@@ -9,6 +11,7 @@ Cargo.lock
 !.env.example
 
 # --- Log & Runtime ---
+progress.txt
 *.log
 *.pid
 
