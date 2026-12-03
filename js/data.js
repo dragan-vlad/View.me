@@ -1,5 +1,9 @@
-export const DN_CAL = [];
-export const DN_CYBER = [];
-export const DN_CODE = [];
-export const DN_HABITS = [];
-export const DN_LANG = [];
+export const DEFAULTS = {
+  calisthenics: { nodes: [], skills: [], heatmap: {}, notes: '' },
+  languages: { languages: [] },
+  coding: { topics: [], notes: '', lc: { user: '' } },
+  cyber: { tasks: [], notes: '' },
+  habits: { list: [], log: {} },
+  wallet: {},
+  rubiks: { OLL: [], PLL: [], F2L: [] }
+};

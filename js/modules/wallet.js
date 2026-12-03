@@ -42,7 +42,7 @@ export function renderWallet() {
 export function toggleWalletExpand() {
   const expanded = document.getElementById('wallet-expanded');
   const hint = document.querySelector('.wallet-expand-hint');
-  const isHidden = expanded.style.display === 'none';
+  const isHidden = getComputedStyle(expanded).display === 'none';
 
   if (isHidden) {
     expanded.style.display = 'block';

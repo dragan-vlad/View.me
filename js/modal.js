@@ -43,3 +43,16 @@ export function pickColor(element) {
   element.classList.add('sel');
   modalState.selCol = element.getAttribute('data-color');
 }
+
+export function initModal() {
+  const overlay = document.getElementById('modal-overlay');
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Enter' && modalState.AM && e.target.tagName !== 'TEXTAREA') {
+      document.querySelector(`#modal-${modalState.AM} [data-submit]`)?.click();
+    }
+  });
+}

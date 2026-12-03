@@ -492,7 +492,7 @@
   margin-bottom: 24px;
 }
 
-.modal-panel, #rubiks, #wallet, #wallet-expanded {
+.modal-panel, .page-section, #wallet-expanded {
   display: none;
 }
 

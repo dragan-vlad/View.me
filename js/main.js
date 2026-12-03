@@ -1,5 +1,5 @@
-import { load, save, D } from './store.js';
-import { renderSidebar, goTo } from './nav.js';
+import { load, save, D, flush, hasDirty } from './store.js';
+import { renderSidebar, goTo, toggleSidebar } from './nav.js';
 import { initTree, renderTree } from './components/tree.js';
 import { renderCalStats } from './modules/calisthenics.js';
 import { renderLang } from './modules/languages.js';
@@ -26,19 +26,24 @@ function render() {
   renderWallet();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  load();
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!document.getElementById('sidebar')) return;
+  await load();
+
   renderSidebar();
+  initModal();
   render();
   initTree();
   initWallet();
+  goTo(localStorage.getItem('wojtech_page') || 'dashboard');
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === "Escape") {
-      closeModal();
-    }
-    if (event.key === "Enter") {
-      //save modals .. to be continued
+  window.addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState === 'hidden') {
+      flush();
+    } else if (!hasDirty()) {
+      await load();
+      render();
     }
   });
 });
@@ -210,16 +215,6 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
-
-export function toggleSidebar() {
-  const sidebar = document.getElementById('sidebar');
-  const overlay = document.getElementById('mobile-overlay');
-  if (sidebar && overlay) {
-    sidebar.classList.toggle('open');
-    sidebar.classList.toggle('active');
-    overlay.classList.toggle('active');
-  }
-}
 
 export function exportWojtech() {
   const fullConfig = {

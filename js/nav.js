@@ -35,6 +35,7 @@ export function renderSidebar() {
 }
 
 export function goTo(page) {
+  localStorage.setItem('wojtech_page', page);
   document.querySelectorAll('.page-section').forEach(section => {
     section.style.display = section.id === page ? 'block' : 'none';
   });
@@ -44,7 +45,7 @@ export function goTo(page) {
   });
 
   switch (page) {
-    case 'rubiks': window.renderRubiks?.(); 
+    case 'rubiks': window.renderRubiks?.();
       break;
     case 'wallet': window.renderWallet?.();
       break;
@@ -54,6 +55,7 @@ export function goTo(page) {
 
 export function toggleSidebar() {
   document.getElementById('sidebar')?.classList.toggle('open');
+  document.getElementById('mobile-overlay')?.classList.toggle('active');
 }
 
 export function closeSidebar() {

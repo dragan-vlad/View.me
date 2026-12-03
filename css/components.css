@@ -458,3 +458,29 @@
   border-color: var(--accent);
   box-shadow: var(--glow);
 }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 16px;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-panel {
+  background: #0b1230;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 22px;
+  width: 460px;
+  max-width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+}
